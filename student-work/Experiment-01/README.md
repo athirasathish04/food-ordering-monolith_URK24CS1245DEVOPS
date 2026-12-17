@@ -49,6 +49,8 @@ To understand and implement Git version control operations by creating a GitHub 
 \## Result
 
 Successfully performed Git version control operations, including repository creation, staging, committing, pushing, branching, pull request creation, and merging.
+## Feature Update
 
+This section was added in the feature-update branch to demonstrate Git branching, committing, pushing, and pull request merging.
 
 
