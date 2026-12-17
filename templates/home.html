@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Food Ordering System{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h2>Welcome to Food Ordering System</h2>
+    <p>Discover delicious food and order your favourite meals!</p>
+    <a href="#restaurants" class="btn">Explore Restaurants</a>
+</section>
+
+<h2 id="restaurants">Available Restaurants</h2>
+
+<div class="card-container">
+
+    {% for restaurant in restaurants %}
+    <div class="card">
+        <h3>{{ restaurant.name }}</h3>
+        <p>{{ restaurant.location }}</p>
+
+        <a href="{{ url_for('menu', restaurant_id=restaurant.id) }}"
+           class="btn">
+            View Menu
+        </a>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

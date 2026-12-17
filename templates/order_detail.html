@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+
+<h2>Order Details</h2>
+
+<div class="card">
+
+    <h3>Order ID: {{ order.id }}</h3>
+
+    <p><strong>Order Status:</strong> {{ order.status }}</p>
+    <p><strong>Payment Status:</strong> {{ order.payment_status }}</p>
+    <p><strong>Total Amount:</strong> ₹{{ "%.2f"|format(order.total) }}</p>
+
+    <h3>Ordered Items</h3>
+
+    <table>
+        <tr>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ "%.2f"|format(item.price) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if order.payment_status != "Demo Payment Successful" %}
+    <form method="POST"
+          action="{{ url_for('payment', order_id=order.id) }}">
+        <button type="submit" class="btn">
+            Pay Now (Demo)
+        </button>
+    </form>
+    {% endif %}
+
+</div>
+
+<a href="{{ url_for('orders') }}" class="btn">Back to Orders</a>
+
+{% endblock %}

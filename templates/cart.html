@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+
+<h2>Your Shopping Cart</h2>
+
+{% if cart_items %}
+
+<table>
+    <tr>
+        <th>Food Item</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>₹{{ "%.2f"|format(item.price) }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ "%.2f"|format(item.subtotal) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Total: ₹{{ "%.2f"|format(total) }}</h3>
+
+<form action="{{ url_for('checkout') }}" method="POST">
+    <button type="submit" class="btn">Place Order</button>
+</form>
+
+{% else %}
+
+<p>Your cart is empty.</p>
+
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="btn">Continue Shopping</a>
+
+{% endblock %}

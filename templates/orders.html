@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<h2>My Orders</h2>
+
+{% if orders %}
+
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Total Amount</th>
+        <th>Order Status</th>
+        <th>Payment Status</th>
+        <th>Details</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>₹{{ "%.2f"|format(order.total) }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.payment_status }}</td>
+        <td>
+            <a href="{{ url_for('order_detail', order_id=order.id) }}">
+                View
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+
+<p>You have not placed any orders yet.</p>
+
+{% endif %}
+
+{% endblock %}
