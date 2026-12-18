@@ -83,7 +83,7 @@ def init_db():
     if count == 0:
         db.execute(
             "INSERT INTO restaurants (name, location) VALUES (?, ?)",
-            ("Campus Cafe", "Karunya Campus")
+            ("Karunya Food Court", "Karunya Campus")
         )
 
         db.execute(
@@ -116,6 +116,12 @@ def init_db():
             (restaurant_id, name, description, price)
             VALUES (?, ?, ?, ?)
         """, menu)
+
+    # Update the existing restaurant name in the database
+    db.execute(
+        "UPDATE restaurants SET name = ? WHERE name = ?",
+        ("Karunya Food Court", "Campus Cafe")
+    )
 
     db.commit()
     db.close()
